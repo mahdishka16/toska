@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="favBg" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#5a5048"/>
+      <stop offset="1" stop-color="#2e2824"/>
+    </radialGradient>
+    <radialGradient id="favMedal" cx="50%" cy="42%" r="68%">
+      <stop offset="0" stop-color="#5f5349"/>
+      <stop offset=".55" stop-color="#4b413a"/>
+      <stop offset="1" stop-color="#342d28"/>
+    </radialGradient>
+    <linearGradient id="favGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9e7b6"/>
+      <stop offset=".5" stop-color="#d8aa5c"/>
+      <stop offset="1" stop-color="#a7783a"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#favBg)"/>
+  <circle cx="64" cy="64" r="54" fill="#241f1b"/>
+  <circle cx="64" cy="64" r="53" fill="none" stroke="url(#favGold)" stroke-width="5"/>
+  <circle cx="64" cy="64" r="48" fill="url(#favMedal)"/>
+  <g transform="translate(64 64) scale(0.335) translate(-125 -178)" fill="none" stroke="#fff9ea" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 32 56 V 244 Q 32 270 56 270 H 66"/>
+    <path d="M 12 124 H 66"/>
+    <rect x="66" y="124" width="38" height="146" rx="19"/>
+    <path d="M 158 128 H 134 C 120 128 113 136 113 146 V 150 C 113 162 122 168 134 171 L 142 173 C 154 176 160 183 160 194 V 248 C 160 261 151 270 138 270 H 112"/>
+    <path d="M 174 56 V 270"/>
+    <path d="M 174 196 L 206 124"/>
+    <path d="M 182 184 L 208 270"/>
+    <path d="M 240 122 V 270"/>
+    <path d="M 238 162 C 232 122 192 122 192 197 C 192 272 232 272 238 232"/>
+  </g>
+</svg>
