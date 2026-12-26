@@ -1,0 +1,7 @@
+# Локальные служебные файлы (не публикуются на GitHub Pages)
+opencode.json
+.playwright-mcp/
+
+# Исходные фото логотипа (на сайте используется векторный assets/logo.svg)
+assets/logo.jpg
+assets/logo-mark.jpg
