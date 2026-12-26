@@ -34,6 +34,8 @@
     "Times New Roman", serif;
   --font-logo: "Century Gothic", "Futura", "Trebuchet MS", "Segoe UI", sans-serif;
   --font-ar: "Segoe UI", "Noto Sans Arabic", Tahoma, "Geeza Pro", sans-serif;
+  --font-he: "Segoe UI", "Noto Sans Hebrew", "Arial Hebrew", Arial, Tahoma, sans-serif;
+  --font-krk: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif;
 }
 
 *,
@@ -2015,6 +2017,78 @@ html[lang="ar"] .cart-line-extras {
   line-height: 1.75;
 }
 
+/* ─── Иврит: RTL-типографика ─────────────────────────────────────────────── */
+
+html[lang="he"] body {
+  font-family: var(--font-he);
+}
+
+html[lang="he"] :not(.logo-word):not(.brand-name):not(.hero-title):not([dir="ltr"]) {
+  letter-spacing: 0 !important;
+}
+
+html[lang="he"] .hero-tagline,
+html[lang="he"] .section-head h2,
+html[lang="he"] .visit-info h2,
+html[lang="he"] .category-title,
+html[lang="he"] .cart-title,
+html[lang="he"] .dialog-title {
+  font-family: var(--font-he);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+html[lang="he"] .hero-tagline {
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+}
+
+html[lang="he"] .dish-name,
+html[lang="he"] .cart-line-name,
+html[lang="he"] .extra-name {
+  line-height: 1.5;
+}
+
+html[lang="he"] .hero-sub,
+html[lang="he"] .section-lead,
+html[lang="he"] .dish-desc,
+html[lang="he"] .visit-lead,
+html[lang="he"] .cart-line-extras {
+  line-height: 1.7;
+}
+
+/* ─── Керекский язык: расширенная кириллица ─────────────────────────────── */
+
+html[lang="krk"] body {
+  font-family: var(--font-krk);
+}
+
+html[lang="krk"] .hero-tagline,
+html[lang="krk"] .section-head h2,
+html[lang="krk"] .visit-info h2,
+html[lang="krk"] .category-title,
+html[lang="krk"] .cart-title,
+html[lang="krk"] .dialog-title {
+  line-height: 1.3;
+}
+
+html[lang="krk"] .hero-tagline {
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+}
+
+html[lang="krk"] .dish-name,
+html[lang="krk"] .cart-line-name,
+html[lang="krk"] .extra-name {
+  line-height: 1.4;
+}
+
+html[lang="krk"] .hero-sub,
+html[lang="krk"] .section-lead,
+html[lang="krk"] .dish-desc,
+html[lang="krk"] .visit-lead,
+html[lang="krk"] .cart-line-extras {
+  line-height: 1.6;
+}
+
 /* ─── Анимации ───────────────────────────────────────────────────────────── */
 
 @keyframes heroIn {
@@ -2480,6 +2554,93 @@ html[lang="ar"] .cart-line-extras {
 }
 
 /* Короткие или невысокие экраны: прячем декоративную стрелку вниз */
+/* ─── Четыре языка в шапке на телефоне ───────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .header-inner {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-emblem {
+    width: 56px;
+    border-radius: 7px;
+  }
+
+  .brand-name {
+    font-size: 1.02rem;
+    letter-spacing: 0.15em;
+  }
+
+  .lang-switch {
+    gap: 1px;
+    padding: 2px;
+  }
+
+  .lang-btn {
+    min-width: 31px;
+    height: 30px;
+    padding: 0 5px;
+    font-size: 0.67rem;
+    letter-spacing: 0.03em;
+  }
+
+  .cart-toggle {
+    gap: 5px;
+    min-height: 38px;
+    padding: 0 7px 0 9px;
+  }
+
+  .cart-toggle > .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .cart-badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-emblem {
+    width: 50px;
+  }
+
+  .brand-name {
+    font-size: 0.93rem;
+    letter-spacing: 0.1em;
+  }
+
+  .lang-btn {
+    min-width: 28px;
+    height: 29px;
+    padding: 0 4px;
+    font-size: 0.64rem;
+  }
+
+  .cart-toggle {
+    padding: 0 6px 0 8px;
+  }
+}
+
+/* Совсем узкие экраны (320 px и меньше): в шапке остаётся только знак логотипа */
+@media (max-width: 340px) {
+  .site-header .brand-name {
+    display: none;
+  }
+}
+
 @media (max-height: 700px) {
   .hero {
     padding-bottom: 40px;
