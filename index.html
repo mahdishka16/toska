@@ -19,6 +19,7 @@
     <defs>
       <!-- Иконки интерфейса и категорий (линейные, наследуют цвет и толщину). -->
       <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12h-15l1-12Z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3Z"/><path d="M10 13l5-5"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -91,8 +92,8 @@
                 <strong id="cart-total" dir="ltr">0 ₺</strong>
               </div>
               <p class="cart-note" data-i18n="cartNote">Онлайн-оплата не подключена: это учебный проект.</p>
-              <button type="button" class="btn btn-gold cart-checkout" id="cart-checkout" data-checkout>
-                <span data-i18n="checkout">Перейти к оплате</span>
+              <button type="button" class="btn btn-gold cart-checkout" id="cart-checkout" aria-haspopup="dialog">
+                <span data-i18n="checkout">Оформить заказ</span>
                 <svg class="icon icon-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
               </button>
             </div>
@@ -301,7 +302,7 @@
 
       <div class="edu-notice" role="note">
         <span class="edu-badge" data-i18n="eduBadge">Учебный проект</span>
-        <p data-i18n="eduNotice">Это учебный сайт. Он ничего не продаёт, не принимает заказы и оплату, а блюда и цены приведены только для примера.</p>
+        <p data-i18n="eduNotice">Это учебный сайт. Он не принимает оплату, а заказ можно отправить через Telegram. Блюда и цены приведены для примера.</p>
       </div>
 
       <div class="footer-bottom">
@@ -350,6 +351,96 @@
     </div>
   </dialog>
 
+  <!-- Окно оформления заказа -->
+  <dialog class="modal order-dialog" id="order-dialog" aria-labelledby="order-title">
+    <div class="dialog-card order-card">
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Закрыть" data-i18n-aria-label="close">
+        <span aria-hidden="true">×</span>
+      </button>
+      <p class="dialog-kicker" data-i18n="orderKicker">TOSKA · оформление заказа</p>
+      <h2 class="dialog-title" id="order-title" data-i18n="orderTitle">Оформление заказа</h2>
+      <p class="dialog-desc" data-i18n="orderLead">Заполните данные покупателя — откроется Telegram с готовым текстом заказа.</p>
+
+      <form class="order-form" id="order-form" novalidate>
+        <div class="order-summary" aria-labelledby="order-summary-title">
+          <div class="order-summary-head">
+            <h3 id="order-summary-title" data-i18n="orderItemsTitle">Ваш заказ</h3>
+          </div>
+          <ul class="order-lines" id="order-lines"></ul>
+          <div class="order-summary-total">
+            <span data-i18n="total">Итого</span>
+            <strong id="order-total" dir="ltr"></strong>
+          </div>
+        </div>
+
+        <p class="order-alert" id="order-alert" role="alert" hidden></p>
+
+        <div class="order-field">
+          <label class="order-label" for="order-name">
+            <span data-i18n="orderNameLabel">ФИО</span>
+          </label>
+          <input class="order-input" id="order-name" name="name" type="text" autocomplete="name" maxlength="120"
+                 placeholder="Иван Иванов" data-i18n-placeholder="orderNamePlaceholder"
+                 aria-required="true" aria-describedby="order-name-error">
+          <p class="order-error" id="order-name-error" hidden></p>
+        </div>
+
+        <fieldset class="order-field order-methods">
+          <legend class="order-label"><span data-i18n="orderMethodLabel">Способ получения</span></legend>
+          <div class="order-method-grid">
+            <label class="order-method is-checked">
+              <input type="radio" name="method" value="pickup" checked>
+              <span class="order-method-check" aria-hidden="true"></span>
+              <span class="order-method-text">
+                <span class="order-method-title" data-i18n="orderPickup">Самовывоз</span>
+                <span class="order-method-sub" data-i18n="orderPickupNote">ул. Февзи Паша, 22</span>
+              </span>
+            </label>
+            <label class="order-method">
+              <input type="radio" name="method" value="delivery">
+              <span class="order-method-check" aria-hidden="true"></span>
+              <span class="order-method-text">
+                <span class="order-method-title" data-i18n="orderDelivery">Доставка</span>
+                <span class="order-method-sub" data-i18n="orderDeliveryNote">по адресу покупателя</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="order-field" id="order-address-field" hidden>
+          <label class="order-label" for="order-address">
+            <span data-i18n="orderAddressLabel">Адрес доставки</span>
+          </label>
+          <input class="order-input" id="order-address" name="address" type="text" autocomplete="street-address" maxlength="200"
+                 placeholder="Улица, дом, квартира, район" data-i18n-placeholder="orderAddressPlaceholder"
+                 aria-required="false" aria-describedby="order-address-error">
+          <p class="order-error" id="order-address-error" hidden></p>
+        </div>
+
+        <div class="order-field">
+          <label class="order-label" for="order-comment">
+            <span data-i18n="orderCommentLabel">Комментарий к заказу</span>
+            <span class="order-opt" data-i18n="orderOptional">необязательно</span>
+          </label>
+          <textarea class="order-input order-textarea" id="order-comment" name="comment" rows="2" maxlength="500"
+                    placeholder="Например: без лука, позвонить за 10 минут" data-i18n-placeholder="orderCommentPlaceholder"></textarea>
+        </div>
+
+        <div class="order-actions">
+          <button type="submit" class="btn btn-gold order-submit" id="order-submit">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"></use></svg>
+            <span data-i18n="orderSubmit">Заказать</span>
+          </button>
+          <button type="button" class="btn order-pay" id="order-pay">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+            <span data-i18n="orderPay">Оплатить</span>
+          </button>
+        </div>
+        <p class="order-hint" data-i18n="orderTelegramHint">Откроется Telegram с готовым текстом заказа — его нужно отправить в чат.</p>
+      </form>
+    </div>
+  </dialog>
+
   <!-- Сообщение при попытке оплаты -->
   <dialog class="modal notice-dialog" id="notice-dialog" aria-labelledby="notice-title">
     <div class="dialog-card notice-card">
@@ -360,8 +451,8 @@
         <svg class="icon" focusable="false"><use href="#i-info"></use></svg>
       </span>
       <p class="dialog-kicker" data-i18n="noticeKicker">TOSKA · учебный проект</p>
-      <h2 class="dialog-title" id="notice-title" data-i18n="noticeTitle">Это учебный сайт</h2>
-      <p class="dialog-desc" data-i18n="noticeText">Оплата картой и оформление заказа здесь не работают. Сайт создан только для учебных целей, ничего не продаёт и не принимает деньги.</p>
+      <h2 class="dialog-title" id="notice-title" data-i18n="noticeTitle">Онлайн-оплата не подключена</h2>
+      <p class="dialog-desc" data-i18n="noticeText">Оплата картой на сайте не работает: это учебный проект, сайт не принимает деньги. Заказ можно отправить в Telegram, а оплатить — при получении.</p>
       <button type="button" class="btn btn-gold btn-block" data-close-dialog data-i18n="noticeOk">Понятно</button>
     </div>
   </dialog>

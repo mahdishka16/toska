@@ -19,6 +19,7 @@
   const MAX_QTY = 99;
   const OPEN_MINUTES = 9 * 60;   // 09:00
   const CLOSE_MINUTES = 21 * 60; // 21:00
+  const TELEGRAM_USERNAME = "uznik_brugge";
 
   /* ─── Переводы интерфейса ─────────────────────────────────────────────── */
 
@@ -39,7 +40,7 @@
       cartEmpty: "Корзина пока пуста. Добавьте что-нибудь из меню — и заказ сохранится даже после перезагрузки страницы.",
       total: "Итого",
       cartNote: "Онлайн-оплата не подключена: это учебный проект.",
-      checkout: "Перейти к оплате",
+      checkout: "Оформить заказ",
       logoAlt: "Логотип TOSKA",
       heroEyebrow: "Стамбул · район Фатих",
       heroTagline: "Сирийский ресторан у мечети Фатих",
@@ -67,7 +68,7 @@
       mapPill: "Мечеть Фатих · открыть карту",
       footerTag: "Сирийский ресторан у мечети Фатих",
       eduBadge: "Учебный проект",
-      eduNotice: "Это учебный сайт. Он ничего не продаёт, не принимает заказы и оплату, а блюда и цены приведены только для примера.",
+      eduNotice: "Это учебный сайт. Он не принимает оплату, а заказ можно отправить через Telegram. Блюда и цены приведены для примера.",
       footerNote: "Сделано для учебных целей",
       extrasTitle: "Добавить к блюду",
       extrasOptional: "по желанию",
@@ -77,8 +78,8 @@
       addToCart: "В корзину",
       close: "Закрыть",
       noticeKicker: "TOSKA · учебный проект",
-      noticeTitle: "Это учебный сайт",
-      noticeText: "Оплата картой и оформление заказа здесь не работают. Сайт создан только для учебных целей, ничего не продаёт и не принимает деньги.",
+      noticeTitle: "Онлайн-оплата не подключена",
+      noticeText: "Оплата картой на сайте не работает: это учебный проект, сайт не принимает деньги. Заказ можно отправить в Telegram, а оплатить — при получении.",
       noticeOk: "Понятно",
       priceRequest: "Цена по запросу",
       addAria: "Добавить в корзину: {name}",
@@ -90,7 +91,30 @@
       addedLive: "{name} добавлено в корзину. Позиций в корзине: {count}.",
       removedLive: "Позиция удалена. Позиций в корзине: {count}.",
       openStatus: "Сейчас открыто",
-      closedStatus: "Сейчас закрыто"
+      closedStatus: "Сейчас закрыто",
+      orderKicker: "TOSKA · оформление заказа",
+      orderTitle: "Оформление заказа",
+      orderLead: "Заполните данные покупателя — откроется Telegram с готовым текстом заказа.",
+      orderItemsTitle: "Ваш заказ",
+      orderItemsEmpty: "Корзина пуста — добавьте блюда из меню.",
+      orderCartEmpty: "Корзина пуста — добавьте блюда из меню, чтобы оформить заказ.",
+      orderNameLabel: "ФИО",
+      orderNamePlaceholder: "Иван Иванов",
+      orderNameError: "Укажите имя и фамилию.",
+      orderMethodLabel: "Способ получения",
+      orderPickup: "Самовывоз",
+      orderPickupNote: "ул. Февзи Паша, 22",
+      orderDelivery: "Доставка",
+      orderDeliveryNote: "по адресу покупателя",
+      orderAddressLabel: "Адрес доставки",
+      orderAddressPlaceholder: "Улица, дом, квартира, район",
+      orderAddressError: "Укажите адрес доставки.",
+      orderCommentLabel: "Комментарий к заказу",
+      orderOptional: "необязательно",
+      orderCommentPlaceholder: "Например: без лука, позвонить за 10 минут",
+      orderSubmit: "Заказать",
+      orderPay: "Оплатить",
+      orderTelegramHint: "Откроется Telegram с готовым текстом заказа — его нужно отправить в чат."
     },
     ar: {
       metaTitle: "TOSKA — موقع تعليمي لمطعم سوري قرب جامع الفاتح في إسطنبول",
@@ -108,7 +132,7 @@
       cartEmpty: "سلتك فارغة حاليًا. أضف طبقًا من القائمة، وسيبقى طلبك محفوظًا حتى بعد إعادة تحميل الصفحة.",
       total: "المجموع",
       cartNote: "الدفع الإلكتروني غير مفعّل: هذا مشروع تعليمي.",
-      checkout: "الانتقال إلى الدفع",
+      checkout: "إتمام الطلب",
       logoAlt: "شعار TOSKA",
       heroEyebrow: "إسطنبول · حي الفاتح",
       heroTagline: "مطعم سوري قرب جامع الفاتح",
@@ -136,7 +160,7 @@
       mapPill: "جامع الفاتح · افتح الخريطة",
       footerTag: "مطعم سوري قرب جامع الفاتح",
       eduBadge: "مشروع تعليمي",
-      eduNotice: "هذا موقع تعليمي. لا يبيع أي شيء ولا يستقبل طلبات أو مدفوعات، والأطباق والأسعار معروضة على سبيل المثال فقط.",
+      eduNotice: "هذا موقع تعليمي. لا يستلم أي مدفوعات، ويمكن إرسال الطلب عبر Telegram. الأطباق والأسعار معروضة على سبيل المثال فقط.",
       footerNote: "صُمّم لأغراض تعليمية",
       extrasTitle: "أضف إلى الطبق",
       extrasOptional: "اختياري",
@@ -146,8 +170,8 @@
       addToCart: "أضف إلى السلة",
       close: "إغلاق",
       noticeKicker: "TOSKA · مشروع تعليمي",
-      noticeTitle: "هذا موقع تعليمي",
-      noticeText: "الدفع بالبطاقة وإتمام الطلب غير متاحين هنا. هذا الموقع أُنشئ لأغراض تعليمية فقط، ولا يبيع شيئًا ولا يستلم أي أموال.",
+      noticeTitle: "الدفع الإلكتروني غير مفعّل",
+      noticeText: "الدفع بالبطاقة على الموقع غير متاح: هذا مشروع تعليمي، والموقع لا يستلم أموالًا. يمكن إرسال الطلب عبر Telegram والدفع عند الاستلام.",
       noticeOk: "حسنًا، فهمت",
       priceRequest: "السعر عند الطلب",
       addAria: "أضف إلى السلة: {name}",
@@ -159,7 +183,30 @@
       addedLive: "تمت إضافة {name} إلى السلة. عدد الأطباق في السلة: {count}.",
       removedLive: "تمت إزالة الطبق. عدد الأطباق في السلة: {count}.",
       openStatus: "مفتوح الآن",
-      closedStatus: "مغلق الآن"
+      closedStatus: "مغلق الآن",
+      orderKicker: "TOSKA · إتمام الطلب",
+      orderTitle: "إتمام الطلب",
+      orderLead: "املأ بيانات المشتري — سيُفتح Telegram برسالة جاهزة تحتوي على الطلب.",
+      orderItemsTitle: "طلبك",
+      orderItemsEmpty: "السلة فارغة — أضف أطباقًا من القائمة.",
+      orderCartEmpty: "السلة فارغة — أضف أطباقًا من القائمة لإتمام الطلب.",
+      orderNameLabel: "الاسم الكامل",
+      orderNamePlaceholder: "محمد أحمد",
+      orderNameError: "أدخل الاسم والكنية.",
+      orderMethodLabel: "طريقة الاستلام",
+      orderPickup: "الاستلام من المطعم",
+      orderPickupNote: "شارع فوزي باشا، 22",
+      orderDelivery: "التوصيل",
+      orderDeliveryNote: "إلى عنوان المشتري",
+      orderAddressLabel: "عنوان التوصيل",
+      orderAddressPlaceholder: "الشارع، رقم المبنى، الشقة، الحي",
+      orderAddressError: "أدخل عنوان التوصيل.",
+      orderCommentLabel: "تعليق على الطلب",
+      orderOptional: "اختياري",
+      orderCommentPlaceholder: "مثال: بدون بصل، اتصل قبل 10 دقائق",
+      orderSubmit: "اطلب الآن",
+      orderPay: "الدفع",
+      orderTelegramHint: "سيُفتح Telegram برسالة الطلب الجاهزة — أرسلها في المحادثة."
     },
     he: {
       metaTitle: "TOSKA — מסעדה סורית ליד מסגד אל-פתח באיסטנבול",
@@ -177,7 +224,7 @@
       cartEmpty: "הסל ריק כרגע. הוסיפו מנה מהתפריט — וההזמנה תישמר גם אחרי רענון הדף.",
       total: "סה״כ",
       cartNote: "תשלום מקוון אינו מחובר: זהו פרויקט לימודי.",
-      checkout: "מעבר לתשלום",
+      checkout: "ביצוע הזמנה",
       logoAlt: "הלוגו של TOSKA",
       heroEyebrow: "איסטנבול · רובע אל-פתח",
       heroTagline: "מסעדה סורית ליד מסגד אל-פתח",
@@ -205,7 +252,7 @@
       mapPill: "מסגד אל-פתח · פתחו את המפה",
       footerTag: "מסעדה סורית ליד מסגד אל-פתח",
       eduBadge: "פרויקט לימודי",
-      eduNotice: "זהו אתר לימודי. הוא אינו מוכר דבר, אינו מקבל הזמנות או תשלומים, והמנות והמחירים מוצגים רק לשם הדגמה.",
+      eduNotice: "זהו אתר לימודי. הוא אינו מקבל תשלומים, ואפשר לשלוח הזמנה דרך Telegram. המנות והמחירים מוצגים רק לשם הדגמה.",
       footerNote: "נבנה למטרות לימוד",
       extrasTitle: "להוסיף למנה",
       extrasOptional: "לפי בחירה",
@@ -215,8 +262,8 @@
       addToCart: "הוספה לסל",
       close: "סגירה",
       noticeKicker: "TOSKA · פרויקט לימודי",
-      noticeTitle: "זהו אתר לימודי",
-      noticeText: "תשלום בכרטיס וסיום הזמנה אינם פועלים כאן. האתר נוצר למטרות לימוד בלבד, אינו מוכר דבר ואינו מקבל כספים.",
+      noticeTitle: "תשלום מקוון אינו מחובר",
+      noticeText: "תשלום בכרטיס באתר אינו פועל: זהו פרויקט לימודי והאתר אינו מקבל כספים. אפשר לשלוח את ההזמנה ב-Telegram ולשלם בעת קבלתה.",
       noticeOk: "הבנתי",
       priceRequest: "מחיר לפי בקשה",
       addAria: "הוספה לסל: {name}",
@@ -228,7 +275,30 @@
       addedLive: "{name} נוסף לסל. פריטים בסל: {count}.",
       removedLive: "הפריט הוסר. פריטים בסל: {count}.",
       openStatus: "פתוח עכשיו",
-      closedStatus: "סגור עכשיו"
+      closedStatus: "סגור עכשיו",
+      orderKicker: "TOSKA · ביצוע הזמנה",
+      orderTitle: "ביצוע הזמנה",
+      orderLead: "מלאו את פרטי הקונה — ייפתח Telegram עם טקסט ההזמנה המוכן.",
+      orderItemsTitle: "ההזמנה שלך",
+      orderItemsEmpty: "הסל ריק — הוסיפו מנות מהתפריט.",
+      orderCartEmpty: "הסל ריק — הוסיפו מנות מהתפריט כדי לבצע הזמנה.",
+      orderNameLabel: "שם מלא",
+      orderNamePlaceholder: "ישראל ישראלי",
+      orderNameError: "יש למלא שם פרטי ושם משפחה.",
+      orderMethodLabel: "אופן קבלת ההזמנה",
+      orderPickup: "איסוף עצמי",
+      orderPickupNote: "רחוב פבזי פאשה 22",
+      orderDelivery: "משלוח",
+      orderDeliveryNote: "לכתובת הקונה",
+      orderAddressLabel: "כתובת למשלוח",
+      orderAddressPlaceholder: "רחוב, מספר בית, דירה, שכונה",
+      orderAddressError: "יש למלא כתובת למשלוח.",
+      orderCommentLabel: "הערה להזמנה",
+      orderOptional: "לא חובה",
+      orderCommentPlaceholder: "לדוגמה: בלי בצל, להתקשר 10 דקות לפני",
+      orderSubmit: "הזמינו",
+      orderPay: "לתשלום",
+      orderTelegramHint: "ייפתח Telegram עם נוסח ההזמנה — יש לשלוח אותו בצ׳אט."
     },
     krk: {
       metaTitle: "TOSKA — Фатих мечеть пэлин сирийскэ ресторан, Истанбул",
@@ -246,7 +316,7 @@
       cartEmpty: "Корзина ӈавак пустой. Менюын блюдо добавь — заказ сохранится, страница перезагрузкагын тож.",
       total: "Итого",
       cartNote: "Онлайн-оплата ӈавак подключён: ынан учебнэй проект.",
-      checkout: "Оплатаг",
+      checkout: "Заказ оформить",
       logoAlt: "TOSKA логотип",
       heroEyebrow: "Истанбул · Фатих район",
       heroTagline: "Сирийскэ ресторан Фатих мечеть пэлин",
@@ -274,7 +344,7 @@
       mapPill: "Фатих мечеть · карта открыть",
       footerTag: "Сирийскэ ресторан Фатих мечеть пэлин",
       eduBadge: "Учебнэй проект",
-      eduNotice: "Ынан — учебнэй сайт. Ӈавак продаёт, заказ тэ оплата принимает; блюда тэ цены — пример.",
+      eduNotice: "Ынан — учебнэй сайт. Оплата ӈавак принимает, заказ Telegramгын отправить можно. Блюда тэ цены — пример.",
       footerNote: "Учебнэй цельгын сделано",
       extrasTitle: "Блюдог добавить",
       extrasOptional: "если хочешь",
@@ -284,8 +354,8 @@
       addToCart: "Корзинаг",
       close: "Закрыть",
       noticeKicker: "TOSKA · учебнэй проект",
-      noticeTitle: "Ынан — учебнэй сайт",
-      noticeText: "Картагын оплата тэ заказ оформление здесь ӈавак работает. Сайт — учебнэй цельгын, ӈавак продаёт, деньги ӈавак принимает.",
+      noticeTitle: "Онлайн-оплата ӈавак подключён",
+      noticeText: "Картагын оплата сайтын ӈавак работает: ынан учебнэй проект, сайт деньги ӈавак принимает. Заказ Telegramгын отправить можно, оплата — получениегын.",
       noticeOk: "Понятно",
       priceRequest: "Цена — запросгын",
       addAria: "Корзинаг добавить: {name}",
@@ -297,7 +367,30 @@
       addedLive: "{name} корзинаг добавлено. Корзинагын позиция: {count}.",
       removedLive: "Убрано. Корзинагын позиция: {count}.",
       openStatus: "Сейчас открыто",
-      closedStatus: "Сейчас закрыто"
+      closedStatus: "Сейчас закрыто",
+      orderKicker: "TOSKA · заказ оформление",
+      orderTitle: "Заказ оформление",
+      orderLead: "Покупатель данные заполни — Telegram открывается, заказ текстгын готовый.",
+      orderItemsTitle: "Твой заказ",
+      orderItemsEmpty: "Корзина пуста — менюын блюдо добавь.",
+      orderCartEmpty: "Корзина пуста — заказ оформлениегын менюын блюдо добавь.",
+      orderNameLabel: "ФИО",
+      orderNamePlaceholder: "Иван Иванов",
+      orderNameError: "Имя тэ фамилия укажи.",
+      orderMethodLabel: "Получение способ",
+      orderPickup: "Самовывоз",
+      orderPickupNote: "Февзи Паша урам, 22",
+      orderDelivery: "Доставка",
+      orderDeliveryNote: "покупатель адресаг",
+      orderAddressLabel: "Доставка адрес",
+      orderAddressPlaceholder: "Урам, дом, квартира, район",
+      orderAddressError: "Доставка адрес укажи.",
+      orderCommentLabel: "Заказгын комментарий",
+      orderOptional: "обязательнэй ӈавак",
+      orderCommentPlaceholder: "Пример: лук ӈавак, 10 минутгын звонок",
+      orderSubmit: "Заказать",
+      orderPay: "Оплатить",
+      orderTelegramHint: "Telegram открывается — заказ текстгын готовый чатгын отправить надо."
     }
   };
 
@@ -927,6 +1020,243 @@
     text.textContent = t(open ? "openStatus" : "closedStatus");
   }
 
+  /* ─── Оформление заказа и отправка в Telegram ─────────────────────────── */
+
+  const ORDER_TEXT = {
+    heading: "Заказ с сайта TOSKA",
+    extras: "Добавки",
+    total: "Итого",
+    name: "Имя",
+    method: "Способ получения",
+    pickup: "Самовывоз",
+    delivery: "Доставка",
+    pickupAddress: "Адрес самовывоза",
+    deliveryAddress: "Адрес доставки",
+    comment: "Комментарий",
+    pickupAddressValue: "ул. Февзи Паша, 22, рядом с мечетью Фатих, Фатих, Стамбул"
+  };
+
+  function orderDialogEl() {
+    return $("#order-dialog");
+  }
+
+  function orderTextPrice(value) {
+    return formatPrice(value).replace(/\u00A0/g, " ");
+  }
+
+  function orderMethod() {
+    const form = $("#order-form");
+    const checked = form ? $('input[name="method"]:checked', form) : null;
+    return checked && checked.value === "delivery" ? "delivery" : "pickup";
+  }
+
+  function renderOrderSummary() {
+    const list = $("#order-lines");
+    const totalEl = $("#order-total");
+    if (!list || !totalEl) return;
+
+    if (!state.cart.length) {
+      list.innerHTML = '<li class="order-line is-empty">' + esc(t("orderItemsEmpty")) + "</li>";
+      totalEl.textContent = formatPrice(0);
+      return;
+    }
+
+    list.innerHTML = state.cart.map((line) => {
+      const found = itemIndex.get(line.id);
+      if (!found) return "";
+      const extras = line.extras
+        .map((extraId) => extrasById.get(extraId))
+        .filter(Boolean)
+        .map((extra) => localize(extra.name));
+      const extrasHtml = extras.length
+        ? '<p class="order-line-extras">+ ' + esc(extras.join(", ")) + "</p>"
+        : "";
+      return (
+        '<li class="order-line">' +
+          '<div class="order-line-main">' +
+            '<span class="order-line-name">' + esc(localize(found.item.name)) + "</span>" +
+            '<span class="order-line-qty" dir="ltr">× ' + line.qty + "</span>" +
+          "</div>" +
+          '<span class="order-line-price" dir="ltr">' + esc(formatPrice(lineTotal(line))) + "</span>" +
+          extrasHtml +
+        "</li>"
+      );
+    }).join("");
+    totalEl.textContent = formatPrice(cartTotal());
+  }
+
+  function clearOrderError(field) {
+    const input = $("#order-" + field);
+    const error = $("#order-" + field + "-error");
+    if (input) {
+      input.removeAttribute("aria-invalid");
+      input.classList.remove("is-invalid");
+    }
+    if (error) {
+      error.textContent = "";
+      error.hidden = true;
+    }
+  }
+
+  function setOrderError(field, key) {
+    const input = $("#order-" + field);
+    const error = $("#order-" + field + "-error");
+    if (input) {
+      input.setAttribute("aria-invalid", "true");
+      input.classList.add("is-invalid");
+    }
+    if (error) {
+      error.textContent = t(key);
+      error.hidden = false;
+    }
+  }
+
+  function clearOrderAlert() {
+    const alertEl = $("#order-alert");
+    if (alertEl) {
+      alertEl.textContent = "";
+      alertEl.hidden = true;
+    }
+  }
+
+  function setOrderAlert(key) {
+    const alertEl = $("#order-alert");
+    if (!alertEl) return;
+    alertEl.textContent = t(key);
+    alertEl.hidden = false;
+  }
+
+  function clearOrderErrors() {
+    clearOrderError("name");
+    clearOrderError("address");
+    clearOrderAlert();
+  }
+
+  function updateOrderMethodUI() {
+    const form = $("#order-form");
+    if (!form) return;
+    const method = orderMethod();
+    const addressField = $("#order-address-field");
+    const addressInput = $("#order-address");
+
+    $$(".order-method", form).forEach((option) => {
+      const input = $("input", option);
+      option.classList.toggle("is-checked", Boolean(input && input.checked));
+    });
+
+    if (addressField) addressField.hidden = method !== "delivery";
+    if (addressInput) addressInput.setAttribute("aria-required", method === "delivery" ? "true" : "false");
+    if (method !== "delivery") clearOrderError("address");
+  }
+
+  function renderOrderDialog() {
+    renderOrderSummary();
+    updateOrderMethodUI();
+    const summary = $("#order-lines");
+    if (summary) summary.scrollTop = 0;
+  }
+
+  function openOrderDialog() {
+    const dialog = orderDialogEl();
+    if (!dialog || !state.cart.length) return;
+    openCart(false);
+    clearOrderErrors();
+    renderOrderDialog();
+    openDialog(dialog);
+  }
+
+  function buildOrderText(data) {
+    const rows = [];
+    rows.push(ORDER_TEXT.heading);
+    rows.push("");
+
+    state.cart.forEach((line, index) => {
+      const found = itemIndex.get(line.id);
+      if (!found) return;
+      const name = (found.item.name && found.item.name.ru) || "";
+      const qtyPart = line.qty > 1 ? " × " + line.qty : "";
+      rows.push((index + 1) + ". " + name + qtyPart + " — " + orderTextPrice(lineTotal(line)));
+
+      const extras = line.extras
+        .map((extraId) => extrasById.get(extraId))
+        .filter(Boolean);
+      if (extras.length) {
+        rows.push("   " + ORDER_TEXT.extras + ": " + extras.map((extra) => {
+          const extraName = (extra.name && extra.name.ru) || "";
+          return extraName + " (+" + orderTextPrice(extra.price) + ")";
+        }).join(", "));
+      }
+    });
+
+    rows.push("");
+    rows.push(ORDER_TEXT.total + ": " + orderTextPrice(cartTotal()));
+    rows.push(ORDER_TEXT.name + ": " + data.name);
+    rows.push(ORDER_TEXT.method + ": " + (data.method === "delivery" ? ORDER_TEXT.delivery : ORDER_TEXT.pickup));
+    if (data.method === "delivery") {
+      rows.push(ORDER_TEXT.deliveryAddress + ": " + data.address);
+    } else {
+      rows.push(ORDER_TEXT.pickupAddress + ": " + ORDER_TEXT.pickupAddressValue);
+    }
+    if (data.comment) rows.push(ORDER_TEXT.comment + ": " + data.comment);
+
+    return rows.join("\n");
+  }
+
+  function buildTelegramUrl(text) {
+    return "https://t.me/" + TELEGRAM_USERNAME + "?text=" + encodeURIComponent(text);
+  }
+
+  function submitOrder(event) {
+    if (event) event.preventDefault();
+    const form = $("#order-form");
+    if (!form) return;
+
+    if (!state.cart.length) {
+      renderOrderSummary();
+      setOrderAlert("orderCartEmpty");
+      return;
+    }
+    clearOrderAlert();
+
+    const nameInput = $("#order-name");
+    const addressInput = $("#order-address");
+    const commentInput = $("#order-comment");
+    const method = orderMethod();
+
+    const name = (nameInput && nameInput.value || "").trim();
+    const address = (addressInput && addressInput.value || "").trim();
+    const comment = (commentInput && commentInput.value || "").trim();
+
+    let firstInvalid = null;
+    if (!name) {
+      setOrderError("name", "orderNameError");
+      firstInvalid = firstInvalid || nameInput;
+    } else {
+      clearOrderError("name");
+    }
+
+    if (method === "delivery" && !address) {
+      setOrderError("address", "orderAddressError");
+      firstInvalid = firstInvalid || addressInput;
+    } else {
+      clearOrderError("address");
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    const text = buildOrderText({ name, address, method, comment });
+    const url = buildTelegramUrl(text);
+    const win = window.open(url, "_blank");
+    if (win) {
+      try { win.opener = null; } catch (error) { /* ignore */ }
+    } else {
+      window.location.href = url;
+    }
+  }
+
   /* ─── Язык ────────────────────────────────────────────────────────────── */
 
   function applyLanguage(lang, options) {
@@ -953,6 +1283,11 @@
       if (dict[key] != null) element.setAttribute("alt", dict[key]);
     });
 
+    $$("[data-i18n-placeholder]").forEach((element) => {
+      const key = element.dataset.i18nPlaceholder;
+      if (dict[key] != null) element.setAttribute("placeholder", dict[key]);
+    });
+
     document.title = dict.metaTitle;
     const meta = $('meta[name="description"]');
     if (meta) meta.setAttribute("content", dict.metaDesc);
@@ -967,6 +1302,11 @@
     renderCart();
     updateOpenStatus();
     if (dishState) renderDishDialog();
+    const orderDialogOpen = orderDialogEl();
+    if (orderDialogOpen && orderDialogOpen.open) {
+      clearOrderErrors();
+      renderOrderDialog();
+    }
 
     if (settings.persist !== false) {
       storageSet(STORAGE_KEYS.lang, nextLang);
@@ -1050,9 +1390,15 @@
         return;
       }
 
-      const checkoutBtn = target.closest("[data-checkout]");
+      const checkoutBtn = target.closest("#cart-checkout");
       if (checkoutBtn) {
-        openCart(false);
+        if (checkoutBtn.disabled || !state.cart.length) return;
+        openOrderDialog();
+        return;
+      }
+
+      const payBtn = target.closest("#order-pay");
+      if (payBtn) {
         openNotice();
         return;
       }
@@ -1072,6 +1418,12 @@
     document.addEventListener("change", (event) => {
       const input = event.target;
       if (!(input instanceof HTMLInputElement)) return;
+
+      if (input.type === "radio" && input.name === "method" && input.closest("#order-form")) {
+        updateOrderMethodUI();
+        return;
+      }
+
       if (input.type !== "checkbox" || !input.closest("#dish-extras") || !dishState) return;
 
       const extraId = input.value;
@@ -1084,6 +1436,16 @@
       const totalEl = $("#dish-total");
       if (totalEl) totalEl.textContent = formatPrice(dishDialogTotal());
     });
+
+    document.addEventListener("input", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement) || !target.closest("#order-form")) return;
+      if (target.id === "order-name") clearOrderError("name");
+      else if (target.id === "order-address") clearOrderError("address");
+    });
+
+    const orderForm = $("#order-form");
+    if (orderForm) orderForm.addEventListener("submit", submitOrder);
 
     document.addEventListener("focusin", (event) => {
       const cartEl = $("#cart");
@@ -1110,6 +1472,10 @@
       });
       dialog.addEventListener("close", () => {
         if (dialog.id === "dish-dialog") dishState = null;
+        if (dialog.id === "order-dialog" && !document.querySelector("dialog.modal[open]")) {
+          const toggleBtn = $("#cart-toggle");
+          if (toggleBtn) toggleBtn.focus({ preventScroll: true });
+        }
         syncModalClass();
       });
     });
